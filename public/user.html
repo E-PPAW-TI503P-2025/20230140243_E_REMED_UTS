@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Portal - Library System</title>
+    <meta name="description" content="Browse dan Pinjam Buku dengan Geolocation">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="animated-bg"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>👤 User Portal</h1>
+            <p>Jelajahi dan Pinjam Buku Favorit Anda</p>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="flex-between mb-2" style="flex-wrap: wrap; gap: 1rem;">
+            <a href="index.html" class="btn btn-outline">← Kembali</a>
+            <div class="flex gap-1" style="align-items: center;">
+                <span style="color: var(--text-muted);">User ID:</span>
+                <input type="number" id="userIdInput" value="1" min="1"
+                    style="width: 80px; padding: 0.5rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-sm); color: var(--text-primary); text-align: center;">
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Cari buku berdasarkan judul atau penulis..."
+                onkeyup="filterBooks()">
+        </div>
+
+        <!-- Books Grid -->
+        <div id="booksGrid" class="grid grid-3">
+            <!-- Loading State -->
+            <div class="glass-card" style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+                <div class="loading"></div>
+                <p style="margin-top: 1rem; color: var(--text-muted);">Memuat koleksi buku...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Borrow Book Modal -->
+    <div id="borrowModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📖 Pinjam Buku</h2>
+                <button class="modal-close" onclick="closeBorrowModal()">&times;</button>
+            </div>
+
+            <div id="bookDetails" class="mb-2">
+                <!-- Book details will be inserted here -->
+            </div>
+
+            <div class="glass-card mb-2">
+                <h3 style="font-size: 1.125rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    📍 Informasi Lokasi
+                </h3>
+                <div id="locationInfo" style="color: var(--text-secondary);">
+                    <p style="margin-bottom: 0.5rem;">
+                        Untuk meminjam buku, kami memerlukan lokasi Anda saat ini.
+                    </p>
+                    <p style="font-size: 0.875rem; color: var(--text-muted);">
+                        Klik tombol di bawah untuk mendapatkan lokasi otomatis.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex gap-2">
+                <button type="button" class="btn btn-outline" onclick="closeBorrowModal()" style="flex: 1;">
+                    Batal
+                </button>
+                <button type="button" class="btn btn-success" onclick="handleBorrowBook()" style="flex: 1;">
+                    📍 Pinjam Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="user.js"></script>
+</body>
+
+</html>

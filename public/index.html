@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library System - Pilih Role</title>
+    <meta name="description" content="Sistem Perpustakaan Modern dengan Geolocation">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="animated-bg"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>📚 Library System</h1>
+            <p>Sistem Perpustakaan Modern dengan Geolocation</p>
+        </div>
+
+        <div class="grid grid-2">
+            <!-- Admin Card -->
+            <div class="card" style="animation: slideUp 0.6s ease;">
+                <div style="text-align: center;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">👨‍💼</div>
+                    <h2 style="font-size: 2rem; margin-bottom: 1rem; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                        Admin Dashboard
+                    </h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8;">
+                        Kelola koleksi buku perpustakaan. Tambah, edit, dan hapus buku dengan mudah.
+                    </p>
+                    <ul style="text-align: left; color: var(--text-secondary); margin-bottom: 2rem; list-style: none;">
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            ✅ Tambah buku baru
+                        </li>
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            ✅ Edit informasi buku
+                        </li>
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            ✅ Hapus buku
+                        </li>
+                        <li style="padding: 0.5rem 0;">
+                            ✅ Kelola stok buku
+                        </li>
+                    </ul>
+                    <a href="admin.html" class="btn btn-primary" style="width: 100%;">
+                        Masuk sebagai Admin
+                    </a>
+                </div>
+            </div>
+
+            <!-- User Card -->
+            <div class="card" style="animation: slideUp 0.6s ease 0.2s backwards;">
+                <div style="text-align: center;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">👤</div>
+                    <h2 style="font-size: 2rem; margin-bottom: 1rem; background: var(--gradient-secondary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                        User Portal
+                    </h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8;">
+                        Jelajahi koleksi buku dan pinjam buku favorit Anda dengan mudah.
+                    </p>
+                    <ul style="text-align: left; color: var(--text-secondary); margin-bottom: 2rem; list-style: none;">
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            ✅ Browse koleksi buku
+                        </li>
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            ✅ Cari buku berdasarkan judul/penulis
+                        </li>
+                        <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            ✅ Pinjam buku dengan geolocation
+                        </li>
+                        <li style="padding: 0.5rem 0;">
+                            ✅ Lihat ketersediaan stok
+                        </li>
+                    </ul>
+                    <a href="user.html" class="btn btn-secondary" style="width: 100%;">
+                        Masuk sebagai User
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="glass-card mt-3" style="animation: slideUp 0.6s ease 0.4s backwards;">
+            <h3 style="text-align: center; margin-bottom: 1.5rem; font-size: 1.5rem;">
+                ℹ️ Informasi Sistem
+            </h3>
+            <div class="grid grid-3">
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔐</div>
+                    <h4 style="margin-bottom: 0.5rem;">Role-Based Access</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        Akses berbeda untuk Admin dan User
+                    </p>
+                </div>
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📍</div>
+                    <h4 style="margin-bottom: 0.5rem;">Geolocation</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        Lokasi otomatis saat meminjam buku
+                    </p>
+                </div>
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⚡</div>
+                    <h4 style="margin-bottom: 0.5rem;">Real-time</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        Update stok buku secara real-time
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; margin-top: 3rem; padding: 2rem 0; color: var(--text-muted);">
+            <p>Library System API with Geolocation © 2026</p>
+            <p style="font-size: 0.875rem; margin-top: 0.5rem;">
+                Powered by Node.js, Express & Sequelize
+            </p>
+        </div>
+    </div>
+</body>
+</html>

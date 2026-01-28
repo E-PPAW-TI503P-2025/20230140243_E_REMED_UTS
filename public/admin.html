@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Library System</title>
+    <meta name="description" content="Admin Dashboard untuk Manajemen Buku">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="animated-bg"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>👨‍💼 Admin Dashboard</h1>
+            <p>Kelola Koleksi Buku Perpustakaan</p>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="flex-between mb-2" style="flex-wrap: wrap; gap: 1rem;">
+            <a href="index.html" class="btn btn-outline">← Kembali</a>
+            <button class="btn btn-primary" onclick="openAddModal()">
+                ➕ Tambah Buku
+            </button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Cari buku berdasarkan judul atau penulis..."
+                onkeyup="filterBooks()">
+        </div>
+
+        <!-- Books Table -->
+        <div class="glass-card">
+            <h2 class="mb-2" style="font-size: 1.5rem;">📚 Daftar Buku</h2>
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Judul</th>
+                            <th>Penulis</th>
+                            <th>Stok</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="booksTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 2rem;">
+                                <div class="loading"></div>
+                                <p style="margin-top: 1rem; color: var(--text-muted);">Memuat data...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Book Modal -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Tambah Buku Baru</h2>
+                <button class="modal-close" onclick="closeAddModal()">&times;</button>
+            </div>
+            <form id="addBookForm" onsubmit="handleAddBook(event)">
+                <div class="form-group">
+                    <label class="form-label">Judul Buku *</label>
+                    <input type="text" class="form-input" id="addTitle" required placeholder="Masukkan judul buku">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Penulis *</label>
+                    <input type="text" class="form-input" id="addAuthor" required placeholder="Masukkan nama penulis">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Stok</label>
+                    <input type="number" class="form-input" id="addStock" min="0" value="0" placeholder="Jumlah stok">
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" class="btn btn-outline" onclick="closeAddModal()" style="flex: 1;">
+                        Batal
+                    </button>
+                    <button type="submit" class="btn btn-success" style="flex: 1;">
+                        Simpan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Book Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✏️ Edit Buku</h2>
+                <button class="modal-close" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="editBookForm" onsubmit="handleEditBook(event)">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label class="form-label">Judul Buku *</label>
+                    <input type="text" class="form-input" id="editTitle" required placeholder="Masukkan judul buku">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Penulis *</label>
+                    <input type="text" class="form-input" id="editAuthor" required placeholder="Masukkan nama penulis">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Stok</label>
+                    <input type="number" class="form-input" id="editStock" min="0" placeholder="Jumlah stok">
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" class="btn btn-outline" onclick="closeEditModal()" style="flex: 1;">
+                        Batal
+                    </button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">
+                        Update
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2>🗑️ Hapus Buku</h2>
+                <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                Apakah Anda yakin ingin menghapus buku ini? Tindakan ini tidak dapat dibatalkan.
+            </p>
+            <div id="deleteBookInfo"
+                style="background: rgba(239, 68, 68, 0.1); padding: 1rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem; border: 1px solid rgba(239, 68, 68, 0.3);">
+            </div>
+            <div class="flex gap-2">
+                <button type="button" class="btn btn-outline" onclick="closeDeleteModal()" style="flex: 1;">
+                    Batal
+                </button>
+                <button type="button" class="btn btn-danger" onclick="confirmDelete()" style="flex: 1;">
+                    Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>
